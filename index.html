@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CircuitX Agent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <h1>⚡ CircuitX Agent</h1>
+            </div>
+            <div class="sidebar-section">
+                <h3>元件库</h3>
+                <div id="component-palette"></div>
+            </div>
+            <div class="sidebar-section">
+                <h3>属性面板</h3>
+                <div id="property-panel">
+                    <p class="hint">选中元件查看属性</p>
+                </div>
+            </div>
+        </aside>
+        <main id="workspace">
+            <div id="toolbar">
+                <button id="btn-select" class="tool-btn active" title="选择工具">🖱️</button>
+                <button id="btn-wire" class="tool-btn" title="连线工具">〰️</button>
+                <button id="btn-delete" class="tool-btn" title="删除">🗑️</button>
+                <div class="toolbar-separator"></div>
+                <button id="btn-undo" class="tool-btn" title="撤销">↩️</button>
+                <button id="btn-redo" class="tool-btn" title="重做">↪️</button>
+                <div class="toolbar-separator"></div>
+                <button id="btn-clear" class="tool-btn" title="清空画布">🧹</button>
+                <button id="btn-export" class="tool-btn" title="导出PNG">📷</button>
+                <div class="toolbar-separator"></div>
+                <button id="btn-zoom-in" class="tool-btn" title="放大">🔍+</button>
+                <button id="btn-zoom-out" class="tool-btn" title="缩小">🔍-</button>
+                <button id="btn-zoom-fit" class="tool-btn" title="适应画布">⬜</button>
+            </div>
+            <div id="canvas-container">
+                <canvas id="schematic-canvas"></canvas>
+            </div>
+            <div id="agent-panel">
+                <div class="agent-header">
+                    <span>🤖 CircuitX</span>
+                    <button id="btn-toggle-agent" title="折叠">▼</button>
+                </div>
+                <div id="agent-body">
+                    <div id="chat-messages"></div>
+                    <div class="agent-input-area">
+                        <input type="text" id="agent-input" placeholder="描述你想生成的电路，如：一个LED闪烁电路..." />
+                        <button id="btn-send" title="发送">➤</button>
+                    </div>
+                    <div class="agent-suggestions">
+                        <button class="suggestion-btn" data-query="画一个简单的LED电路">💡 LED电路</button>
+                        <button class="suggestion-btn" data-query="画一个RC低通滤波器">🔧 RC滤波器</button>
+                        <button class="suggestion-btn" data-query="画一个分压电路">⚡ 分压电路</button>
+                        <button class="suggestion-btn" data-query="画一个共射放大电路">📻 共射放大电路</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="components.js"></script>
+    <script src="renderer.js"></script>
+    <script src="agent.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
